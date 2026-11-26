@@ -19,16 +19,16 @@ How to take a task:
 4. Try the commands by hand in `python -m personal_assistant`.
 5. Pull request to `main` with `Closes #<issue>`, one reviewer from the team.
 
-| # | Task | Where | Issue |
-|---|------|-------|-------|
-| T1 | E-mail and address in a contact | `fields.py`: `Email`, `Address` | [#10](https://github.com/alterago/goit-pycore-project-group-5/issues/10) |
-| T2 | Contact search | `contacts.py`: `AddressBook.search` | [#11](https://github.com/alterago/goit-pycore-project-group-5/issues/11) |
-| T3 | Delete a contact | `contacts.py`: `AddressBook.delete` | [#12](https://github.com/alterago/goit-pycore-project-group-5/issues/12) |
-| T4 | Birthdays in the next N days | `contacts.py`: `AddressBook.upcoming_birthdays` | [#13](https://github.com/alterago/goit-pycore-project-group-5/issues/13) |
-| T5 | Search, edit and delete notes | `notes.py`: `NoteBook.search`, `edit`, `delete` | [#14](https://github.com/alterago/goit-pycore-project-group-5/issues/14) |
-| T6 | Add tags to notes (extra) | `notes.py`: `Note.add_tag` | [#15](https://github.com/alterago/goit-pycore-project-group-5/issues/15) |
-| T7 | Search and sort notes by tags (extra) | `notes.py`: `NoteBook.find_by_tag`, `sorted_by_tags` | [#16](https://github.com/alterago/goit-pycore-project-group-5/issues/16) |
-| T8 | Guess the command (extra) | `cli/suggest.py`: `suggest_command` | [#17](https://github.com/alterago/goit-pycore-project-group-5/issues/17) |
+| # | Task | Where | Issue | Status |
+|---|------|-------|-------|--------|
+| T1 | E-mail and address in a contact | `fields.py`: `Email`, `Address` | [#10](https://github.com/alterago/goit-pycore-project-group-5/issues/10) | done |
+| T2 | Contact search | `contacts.py`: `AddressBook.search` | [#11](https://github.com/alterago/goit-pycore-project-group-5/issues/11) | done |
+| T3 | Delete a contact | `contacts.py`: `AddressBook.delete` | [#12](https://github.com/alterago/goit-pycore-project-group-5/issues/12) | done |
+| T4 | Birthdays in the next N days | `contacts.py`: `AddressBook.upcoming_birthdays` | [#13](https://github.com/alterago/goit-pycore-project-group-5/issues/13) | done |
+| T5 | Search, edit and delete notes | `notes.py`: `NoteBook.search`, `edit`, `delete` | [#14](https://github.com/alterago/goit-pycore-project-group-5/issues/14) | done |
+| T6 | Add tags to notes (extra) | `notes.py`: `Note.add_tag` | [#15](https://github.com/alterago/goit-pycore-project-group-5/issues/15) | done |
+| T7 | Search and sort notes by tags (extra) | `notes.py`: `NoteBook.find_by_tag`, `sorted_by_tags` | [#16](https://github.com/alterago/goit-pycore-project-group-5/issues/16) | done |
+| T8 | Guess the command (extra) | `cli/suggest.py`: `suggest_command` | [#17](https://github.com/alterago/goit-pycore-project-group-5/issues/17) | waits for the mentor's answer |
 
 Where the ТЗ says nothing about a detail, the rule below is the team's choice
 and is marked so.
