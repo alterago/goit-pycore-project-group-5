@@ -6,11 +6,7 @@
 
 from datetime import date, timedelta
 
-import pytest
-
 from personal_assistant.contacts import AddressBook, Record
-
-pytestmark = pytest.mark.xfail(reason="T4 is not done yet", strict=True)
 
 
 def make_book(*items):
