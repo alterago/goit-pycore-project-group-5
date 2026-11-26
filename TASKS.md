@@ -29,6 +29,7 @@ How to take a task:
 | T6 | Add tags to notes (extra) | `notes.py`: `Note.add_tag` | [#15](https://github.com/alterago/goit-pycore-project-group-5/issues/15) | done |
 | T7 | Search and sort notes by tags (extra) | `notes.py`: `NoteBook.find_by_tag`, `sorted_by_tags` | [#16](https://github.com/alterago/goit-pycore-project-group-5/issues/16) | done |
 | T8 | Guess a mistyped command (extra) | `cli/suggest.py`: `suggest_command` | [#17](https://github.com/alterago/goit-pycore-project-group-5/issues/17) | done |
+| T9 | Work with AI agents both ways (team's addition) | `cli/app.py` (`-c`), `cli/ai_suggest.py`, `.claude/`, `.agents/` | [#18](https://github.com/alterago/goit-pycore-project-group-5/issues/18) | done |
 
 Where the ТЗ says nothing about a detail, the rule below is the team's choice
 and is marked so.
@@ -131,3 +132,20 @@ T7 does not wait for T6).
   "Did you mean '...'?".
 
 Tests: `tests/tasks/test_t8_suggest_command.py`.
+
+## T9 — Work with AI agents both ways (team's addition)
+
+Not a line of the ТЗ: the team's extension of «Інтелектуальний аналіз». The
+mentor (26.11.2026): «чудова можливість розширити функціональність», no points
+above 100; extensions must complement the main functions.
+
+- The agent works with the assistant: the `-c "<line>"` mode (several `-c`;
+  results only; saved at once; exit code 1 on a failed line; no AI asked); the
+  skill `.claude/skills/personal-assistant/SKILL.md` and the same for Codex in
+  `.agents/skills/`; Claude Code commands `/contacts`, `/notes`, `/birthdays`.
+- The assistant asks the agent: for a line unlike any command, with
+  `PERSONAL_ASSISTANT_AI=1`, `claude --tools "" -p <prompt>` or
+  `codex exec --sandbox read-only --ephemeral ...` with the prompt in
+  `cli/prompts/suggest_command.md`; up to 3 suggestions, never run.
+
+Tests: `tests/test_one_shot.py`, `tests/test_agent_skill.py`, `tests/test_ai_suggest.py`.

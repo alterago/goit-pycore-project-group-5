@@ -3,6 +3,7 @@ import io
 import pytest
 from rich.console import Console
 
+from personal_assistant.cli.ai_suggest import AI_VARIABLE
 from personal_assistant.cli.base import AppState
 from personal_assistant.cli.registry import COMMANDS, parse_input
 from personal_assistant.contacts import AddressBook, Record
@@ -14,6 +15,7 @@ from personal_assistant.storage import HOME_VARIABLE, load_all, save_all
 def data_home(tmp_path, monkeypatch):
     """Every test saves into its own temporary folder, never into the real one."""
     monkeypatch.setenv(HOME_VARIABLE, str(tmp_path))
+    monkeypatch.delenv(AI_VARIABLE, raising=False)  # AI suggestions stay off in tests
     return tmp_path
 
 

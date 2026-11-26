@@ -22,6 +22,10 @@ class AppState:
 Handler = Callable[[list[str], AppState], RenderableType]
 
 
+class Problem(Text):
+    """A message about something that went wrong: shown in color, counted as a failure."""
+
+
 def input_error(func: Handler) -> Handler:
     """Turn errors raised by a handler into a message for the user."""
 
@@ -30,11 +34,11 @@ def input_error(func: Handler) -> Handler:
         try:
             return func(args, state)
         except NotImplementedError as error:
-            return Text(f"Not implemented yet ({error}).", style="yellow")
+            return Problem(f"Not implemented yet ({error}).", style="yellow")
         except ValueError as error:
-            return Text(str(error), style="red")
+            return Problem(str(error), style="red")
         except KeyError as error:
-            return Text(f"Not found: {error.args[0]}.", style="red")
+            return Problem(f"Not found: {error.args[0]}.", style="red")
 
     return inner
 
