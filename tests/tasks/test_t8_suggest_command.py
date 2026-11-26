@@ -10,8 +10,6 @@ from personal_assistant.cli import app
 from personal_assistant.cli.registry import command_names
 from personal_assistant.cli.suggest import suggest_command
 
-pytestmark = pytest.mark.xfail(reason="T8 is not done yet", strict=True)
-
 
 @pytest.mark.parametrize("typed, expected", [
     ("ad-note", "add-note"),
