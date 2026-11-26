@@ -9,8 +9,6 @@ import pytest
 
 from personal_assistant.notes import Note, NoteBook
 
-pytestmark = pytest.mark.xfail(reason="T7 is not done yet", strict=True)
-
 
 def tagged_notes():
     notes = NoteBook()

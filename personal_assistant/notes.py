@@ -83,9 +83,22 @@ class NoteBook(UserDict):
                 if needle in note.text.lower()]
 
     def find_by_tag(self, tag: str) -> list[tuple[int, Note]]:
-        """TASK T7 — see TASKS.md."""
-        raise NotImplementedError("T7: notes by tag")
+        """Return (id, note) for notes with the tag, in id order.
+
+        The tag is compared in its stored form: '#Python' finds 'python'.
+        """
+        tag = normalize_tag(tag)
+        return [(note_id, note) for note_id, note in sorted(self.data.items())
+                if tag in note.tags]
 
     def sorted_by_tags(self) -> list[tuple[int, Note]]:
-        """TASK T7 — see TASKS.md."""
-        raise NotImplementedError("T7: notes sorted by tags")
+        """Return all (id, note) sorted by their tags in alphabetical order.
+
+        Notes are compared by their sorted tag lists; notes without tags go
+        last; notes with the same tags keep the id order.
+        """
+        def key(item: tuple[int, Note]):
+            note_id, note = item
+            return (not note.tags, sorted(note.tags), note_id)
+
+        return sorted(self.data.items(), key=key)
