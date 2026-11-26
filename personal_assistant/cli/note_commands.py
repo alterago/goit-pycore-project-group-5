@@ -46,8 +46,9 @@ def tag_note(args: list[str], state: AppState):
 
 def find_tag(args: list[str], state: AppState):
     require_args(args, 1, "find-tag <tag>")
-    found = state.notes.find_by_tag(args[0])
-    return notes_table(found, title=f"#{args[0].lstrip('#')}") if found else "Nothing found."
+    tag = normalize_tag(args[0])
+    found = state.notes.find_by_tag(tag)
+    return notes_table(found, title=f"#{tag}") if found else "Nothing found."
 
 
 def notes_by_tags(args: list[str], state: AppState):
