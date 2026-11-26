@@ -85,11 +85,14 @@ class AddressBook(UserDict):
         return next((r for n, r in self.data.items() if n.lower() == lowered), None)
 
     def delete(self, name: str) -> None:
-        """Delete the contact; raise KeyError when there is no such contact.
+        """Delete the contact; the letter case does not matter.
 
-        TASK T3 — see TASKS.md.
+        Raise KeyError when there is no such contact.
         """
-        raise NotImplementedError("T3: delete a contact")
+        record = self.find(name)
+        if record is None:
+            raise KeyError(f"contact {name}")
+        del self.data[record.name.value]
 
     def search(self, query: str) -> list[Record]:
         """Return contacts whose name, phone, e-mail or address contains ``query``.
