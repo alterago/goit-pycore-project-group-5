@@ -28,7 +28,7 @@ How to take a task:
 | T5 | Search, edit and delete notes | `notes.py`: `NoteBook.search`, `edit`, `delete` | [#14](https://github.com/alterago/goit-pycore-project-group-5/issues/14) | done |
 | T6 | Add tags to notes (extra) | `notes.py`: `Note.add_tag` | [#15](https://github.com/alterago/goit-pycore-project-group-5/issues/15) | done |
 | T7 | Search and sort notes by tags (extra) | `notes.py`: `NoteBook.find_by_tag`, `sorted_by_tags` | [#16](https://github.com/alterago/goit-pycore-project-group-5/issues/16) | done |
-| T8 | Guess the command (extra) | `cli/suggest.py`: `suggest_command` | [#17](https://github.com/alterago/goit-pycore-project-group-5/issues/17) | waits for the mentor's answer |
+| T8 | Guess a mistyped command (extra) | `cli/suggest.py`: `suggest_command` | [#17](https://github.com/alterago/goit-pycore-project-group-5/issues/17) | done |
 
 Where the ТЗ says nothing about a detail, the rule below is the team's choice
 and is marked so.
@@ -118,15 +118,16 @@ Tests: `tests/tasks/test_t6_add_tags.py`.
 Tests: `tests/tasks/test_t7_search_sort_by_tags.py` (they set tags directly, so
 T7 does not wait for T6).
 
-## T8 — Guess the command (extra part)
+## T8 — Guess a mistyped command (extra part)
 
 ТЗ, додаткові вимоги, «Інтелектуальний аналіз»: «Помічник повинен вгадувати, що
 хоче від нього користувач, на основі введеного тексту та пропонувати найближчу
-команду для виконання». Not in the TECH acceptance criteria; asked the mentor
-how much is expected.
+команду для виконання». Not in the TECH acceptance criteria. The mentor
+(26.11.2026): no points above 100 for it, difflib is a fitting way.
 
 - `suggest_command(text, commands)`: the command closest to `text`, ignoring
-  the case, or `None` when nothing is close. The loop already prints
+  the case, or `None` when nothing is close (difflib, cutoff 0.75 — team's
+  choice, so an ordinary word is not taken for a typo). The loop prints
   "Did you mean '...'?".
 
 Tests: `tests/tasks/test_t8_suggest_command.py`.

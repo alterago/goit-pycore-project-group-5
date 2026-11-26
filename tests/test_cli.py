@@ -58,3 +58,8 @@ def test_birthdays_rejects_a_days_value_that_is_not_a_whole_number(cli):
     usage = "Usage: birthdays [days] — days is a whole number, e.g. 14"
     for bad in ["abc", "-3", "1.5"]:
         assert cli(f"birthdays {bad}") == usage
+
+
+def test_an_ordinary_word_is_not_taken_for_a_mistyped_command():
+    # "whose" is 0.6 similar to "close" — not a typo of it.
+    assert "Did you mean" not in str(app.unknown_command("whose"))

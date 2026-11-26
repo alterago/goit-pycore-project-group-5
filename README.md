@@ -9,7 +9,7 @@ group 5, Python Programming (GoIT Neoversity).
 - Birthdays coming in the next N days.
 - Validation of phones, e-mails and birthdays when a contact is added or changed.
 - Notes: add, show, edit, delete, search; tags, search and sorting by tags.
-- Command completion (Tab).
+- Command completion (Tab) and a guess of the command when its name is mistyped.
 - The data is kept in `~/.personal_assistant/` and survives a restart.
 
 ## Install
@@ -93,7 +93,7 @@ personal_assistant/
     base.py          AppState, Command, the error-handling decorator
     contact_commands.py, note_commands.py   command handlers
     output.py        rich tables
-    suggest.py       guessing a mistyped command (T8, not done yet)
+    suggest.py       guessing a mistyped command (difflib)
 tests/               tests of the core
 tests/tasks/         tests of the team tasks (see TASKS.md)
 ```

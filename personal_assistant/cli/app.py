@@ -29,10 +29,8 @@ def make_reader() -> Callable[[str], str]:
 
 
 def unknown_command(name: str) -> Text:
-    try:
-        guess = suggest_command(name, command_names())
-    except NotImplementedError:  # T8 is not done yet
-        guess = None
+    """Explain that ``name`` is not a command; guess a mistyped name with difflib."""
+    guess = suggest_command(name, command_names())
     hint = f" Did you mean '{guess}'?" if guess else " Type 'help' to see the commands."
     return Text(f"Unknown command '{name}'.{hint}", style="yellow")
 
