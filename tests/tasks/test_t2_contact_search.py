@@ -4,11 +4,7 @@
 «Пошук контактів за різними критеріями (наприклад, за іменем)».
 """
 
-import pytest
-
 from personal_assistant.fields import Field
-
-pytestmark = pytest.mark.xfail(reason="T2 is not done yet", strict=True)
 
 
 def names(records):

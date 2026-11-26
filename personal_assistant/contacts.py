@@ -46,6 +46,12 @@ class Record:
     def set_address(self, address: str) -> None:
         self.address = Address(address)
 
+    def texts(self) -> list[str]:
+        """Return the text of every field the contact has, for searching."""
+        optional = (self.email, self.address)
+        return [str(self.name), *(str(p) for p in self.phones),
+                *(str(field) for field in optional if field is not None)]
+
     def _existing_phone(self, phone: str) -> Phone:
         found = self.find_phone(phone)
         if found is None:
@@ -88,9 +94,11 @@ class AddressBook(UserDict):
     def search(self, query: str) -> list[Record]:
         """Return contacts whose name, phone, e-mail or address contains ``query``.
 
-        TASK T2 — see TASKS.md.
+        The letter case does not matter; the contacts keep the order they were added in.
         """
-        raise NotImplementedError("T2: contact search")
+        needle = query.lower()
+        return [record for record in self.data.values()
+                if any(needle in text.lower() for text in record.texts())]
 
     def upcoming_birthdays(self, days: int, today: date | None = None) -> list[tuple[date, Record]]:
         """Return (birthday date, record) for birthdays from today to today + ``days``.
