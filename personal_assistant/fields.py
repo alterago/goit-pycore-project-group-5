@@ -1,9 +1,12 @@
 """Contact fields. Each field checks its value when it is created."""
 
+import re
 from datetime import date, datetime
 
 PHONE_LENGTH = 10
 DATE_FORMAT = "%d.%m.%Y"
+# One "@", something before it, a domain with a dot after it, no spaces anywhere.
+EMAIL_PATTERN = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 
 
 class Field:
@@ -58,20 +61,20 @@ class Birthday(Field):
 
 
 class Email(Field):
-    """E-mail address such as 'name@example.com'.
-
-    TASK T1 — see TASKS.md.
-    """
+    """E-mail address such as 'name@example.com'."""
 
     def __init__(self, value: str):
-        raise NotImplementedError("T1: e-mail validation")
+        value = (value or "").strip()
+        if not EMAIL_PATTERN.fullmatch(value):
+            raise ValueError(f"Invalid e-mail: '{value}'. Use the form name@example.com.")
+        super().__init__(value)
 
 
 class Address(Field):
-    """Postal address: free text, not empty.
-
-    TASK T1 — see TASKS.md.
-    """
+    """Postal address: free text, not empty."""
 
     def __init__(self, value: str):
-        raise NotImplementedError("T1: address validation")
+        value = (value or "").strip()
+        if not value:
+            raise ValueError("Address cannot be empty.")
+        super().__init__(value)

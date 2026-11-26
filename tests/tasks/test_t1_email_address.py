@@ -9,8 +9,6 @@ import pytest
 from personal_assistant.contacts import Record
 from personal_assistant.fields import Address, Email
 
-pytestmark = pytest.mark.xfail(reason="T1 is not done yet", strict=True)
-
 
 def test_email_is_stored_stripped():
     assert Email(" john.doe+work@mail.example.com ").value == "john.doe+work@mail.example.com"
