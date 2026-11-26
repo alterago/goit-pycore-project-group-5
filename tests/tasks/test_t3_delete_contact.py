@@ -6,8 +6,6 @@ Editing is already there: change, add-birthday, add-email, add-address.
 
 import pytest
 
-pytestmark = pytest.mark.xfail(reason="T3 is not done yet", strict=True)
-
 
 def test_delete_ignores_letter_case(book):
     book.delete("john")
