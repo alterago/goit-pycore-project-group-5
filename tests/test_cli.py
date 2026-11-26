@@ -52,3 +52,9 @@ def test_handle_saves_changes_and_stops_on_exit(state):
 
 def test_unknown_command_gives_a_hint():
     assert "Type 'help'" in str(app.unknown_command("zzzz"))
+
+
+def test_birthdays_rejects_a_days_value_that_is_not_a_whole_number(cli):
+    usage = "Usage: birthdays [days] — days is a whole number, e.g. 14"
+    for bad in ["abc", "-3", "1.5"]:
+        assert cli(f"birthdays {bad}") == usage

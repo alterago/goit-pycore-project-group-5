@@ -74,7 +74,9 @@ def delete_contact(args: list[str], state: AppState):
 
 
 def birthdays(args: list[str], state: AppState):
-    days = int(args[0]) if args and args[0].isdigit() else DEFAULT_BIRTHDAY_DAYS
+    if args and not args[0].isdigit():
+        raise ValueError("Usage: birthdays [days] — days is a whole number, e.g. 14")
+    days = int(args[0]) if args else DEFAULT_BIRTHDAY_DAYS
     upcoming = state.book.upcoming_birthdays(days)
     if not upcoming:
         return f"No birthdays in the next {days} days."
