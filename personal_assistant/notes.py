@@ -48,20 +48,26 @@ class NoteBook(UserDict):
     def edit(self, note_id: int, text: str) -> Note:
         """Replace the note's text and return the note.
 
-        TASK T5 — see TASKS.md.
+        The new text is checked first, so on an error the old text stays.
+        Raise KeyError when there is no such id.
         """
-        raise NotImplementedError("T5: edit a note")
+        note = self.get_note(note_id)
+        note.text = check_text(text)
+        return note
 
     def delete(self, note_id: int) -> None:
-        """TASK T5 — see TASKS.md."""
-        raise NotImplementedError("T5: delete a note")
+        """Delete the note; raise KeyError when there is no such id."""
+        self.get_note(note_id)
+        del self.data[note_id]
 
     def search(self, query: str) -> list[tuple[int, Note]]:
-        """Return (id, note) for notes whose text contains ``query``.
+        """Return (id, note) for notes whose text contains ``query``, in id order.
 
-        TASK T5 — see TASKS.md.
+        The letter case does not matter.
         """
-        raise NotImplementedError("T5: note search")
+        needle = query.lower()
+        return [(note_id, note) for note_id, note in sorted(self.data.items())
+                if needle in note.text.lower()]
 
     def find_by_tag(self, tag: str) -> list[tuple[int, Note]]:
         """TASK T7 — see TASKS.md."""
