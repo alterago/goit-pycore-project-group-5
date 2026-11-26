@@ -10,6 +10,8 @@ group 5, Python Programming (GoIT Neoversity).
 - Validation of phones, e-mails and birthdays when a contact is added or changed.
 - Notes: add, show, edit, delete, search; tags, search and sorting by tags.
 - Command completion (Tab) and a guess of the command when its name is mistyped.
+- Optional: work with an AI agent (Claude Code / Codex) both ways — see below.
+- Optional: suggestions for free text from an AI agent installed on the computer (see below).
 - The data is kept in `~/.personal_assistant/` and survives a restart.
 
 ## Install
@@ -30,6 +32,8 @@ pip install -e .
 assistant
 # or
 python -m personal_assistant
+# one command without the menu
+python -m personal_assistant -c "search olena"
 ```
 
 The list of commands is shown once at start; type `help` to see it again,
@@ -66,6 +70,58 @@ Note 1 added.
 | `tag <id> <tag> [tag...]` | add tags to a note |
 | `find-tag <tag>` / `notes-by-tags` | notes with a tag / notes sorted by tags |
 
+## Working with AI agents (optional)
+
+A mistyped command name is guessed without any AI: `ad-note` → "Did you mean
+'add-note'?". On top of that, the assistant works with an AI agent installed on
+this computer — the Claude Code CLI or the Codex CLI — both ways.
+
+### The agent works with the assistant
+
+Run single commands without the menu — for scripts and agents:
+
+```bash
+python -m personal_assistant -c "add Olena 0501112233" -c "birthdays 14"
+```
+
+Only the results are printed; a change is saved at once; the exit code is 1
+when a line failed. In this repository Claude Code finds the skill
+`.claude/skills/personal-assistant/SKILL.md` (Codex — the same skill in
+`.agents/skills/`) and can do what you ask in your own words:
+
+```bash
+claude -p "Add Taras with phone 0631234567 to my assistant, then find him" \
+  --allowedTools "Bash(python -m personal_assistant:*)"
+```
+
+In an interactive Claude Code session there are also the commands
+`/contacts [text]`, `/notes [text | #tag]` and `/birthdays [days]`. The skill
+tells the agent to ask you before it deletes anything.
+
+### The assistant asks the agent
+
+For a line that is not like any command, the assistant can ask the agent
+(`claude -p` with no tools or, without it, `codex exec` in a read-only sandbox)
+and show up to 3 command lines:
+
+```text
+> додай нотатку купити хліб
+Unknown command 'додай'. Maybe you meant:
+  add-note "купити хліб"
+```
+
+It is off by default, because the typed line is sent to the agent's service.
+Turn it on for a session:
+
+```bash
+PERSONAL_ASSISTANT_AI=1 python -m personal_assistant
+```
+
+The assistant only shows the suggestions and never runs them. Without an agent,
+or when it fails or takes longer than 20 seconds, it shows "Type 'help'". It is
+not used in the `-c` mode. The instructions for the agent are in
+`personal_assistant/cli/prompts/suggest_command.md`.
+
 ## Development
 
 ```bash
@@ -94,6 +150,10 @@ personal_assistant/
     contact_commands.py, note_commands.py   command handlers
     output.py        rich tables
     suggest.py       guessing a mistyped command (difflib)
+    ai_suggest.py    optional suggestions for free text from claude / codex
+    prompts/         the instructions the AI agent gets
+.claude/             Claude Code: skills/personal-assistant, commands/
+.agents/skills/      the same skill for Codex
 tests/               tests of the core
 tests/tasks/         tests of the team tasks (see TASKS.md)
 ```

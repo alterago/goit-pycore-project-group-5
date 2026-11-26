@@ -26,6 +26,9 @@ assistant = "personal_assistant.cli.app:main"
 [tool.setuptools.packages.find]
 include = ["personal_assistant*"]
 
+[tool.setuptools.package-data]
+personal_assistant = ["cli/prompts/*.md"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 xfail_strict = true
