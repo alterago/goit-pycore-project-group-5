@@ -7,7 +7,7 @@ import pytest
 
 from personal_assistant.cli import ai_suggest, app
 from personal_assistant.cli.ai_suggest import AI_VARIABLE
-from personal_assistant.storage import load_all
+from personal_assistant.storage import StorageError, load_all
 
 
 def test_lines_run_in_order_and_the_data_is_saved(capsys):
@@ -53,3 +53,12 @@ def test_runs_as_a_program():
                              capture_output=True, text=True, timeout=30)
     assert unknown.returncode == 1
     assert "Unknown command 'zzzz'" in unknown.stdout
+
+
+def test_a_change_that_was_not_saved_gives_exit_code_1(monkeypatch, capsys):
+    def cannot_save(book, notes):
+        raise StorageError("Cannot save contacts.pkl: Permission denied.")
+
+    monkeypatch.setattr(app, "save_all", cannot_save)
+    assert app.main(["-c", "add Bob 0501112233"]) == 1
+    assert "Cannot save" in capsys.readouterr().out
