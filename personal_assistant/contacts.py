@@ -1,8 +1,9 @@
 """Contacts: a record of one person and the address book of records."""
 
 from collections import UserDict
-from datetime import date
+from datetime import date, timedelta
 
+from personal_assistant.birthdays import next_birthday
 from personal_assistant.fields import Address, Birthday, Email, Name, Phone
 
 
@@ -106,6 +107,16 @@ class AddressBook(UserDict):
     def upcoming_birthdays(self, days: int, today: date | None = None) -> list[tuple[date, Record]]:
         """Return (birthday date, record) for birthdays from today to today + ``days``.
 
-        TASK T4 — see TASKS.md. Use birthdays.next_birthday().
+        Both ends are included; the list is sorted by date. Contacts without a
+        birthday are skipped. ``today`` defaults to the current date.
         """
-        raise NotImplementedError("T4: upcoming birthdays")
+        today = today or date.today()
+        last_day = today + timedelta(days=days)
+        upcoming = []
+        for record in self.data.values():
+            if record.birthday is None:
+                continue
+            birthday = next_birthday(record.birthday.value, today)
+            if birthday <= last_day:
+                upcoming.append((birthday, record))
+        return sorted(upcoming, key=lambda item: item[0])
