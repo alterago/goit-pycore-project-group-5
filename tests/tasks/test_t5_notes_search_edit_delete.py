@@ -8,8 +8,6 @@ import pytest
 
 from personal_assistant.notes import Note, NoteBook
 
-pytestmark = pytest.mark.xfail(reason="T5 is not done yet", strict=True)
-
 
 @pytest.fixture
 def notes():
