@@ -85,7 +85,7 @@ python -m personal_assistant -c "add Olena 0501112233" -c "birthdays 14"
 ```
 
 Only the results are printed; a change is saved at once; the exit code is 1
-when a line failed. In this repository Claude Code finds the skill
+when a line failed or its change could not be saved. In this repository Claude Code finds the skill
 `.claude/skills/personal-assistant/SKILL.md` (Codex — the same skill in
 `.agents/skills/`) and can do what you ask in your own words:
 

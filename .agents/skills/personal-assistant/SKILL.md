@@ -23,7 +23,8 @@ python -m personal_assistant -c "<command line>"
   `-c 'add-address Ann "Kyiv, Main St 1"'`.
 - Only the results are printed, no menu. A change is saved at once.
 - Exit code 0 — every line worked; 1 — a line failed (bad value, not found,
-  unknown command); its message is printed. Read it and tell the user.
+  unknown command, the change could not be saved); its message is printed.
+  Read it and tell the user.
 - The data lives in `~/.personal_assistant/`, or in the folder named by
   `PERSONAL_ASSISTANT_HOME` when it is set. Do not change that variable unless
   the user asks.

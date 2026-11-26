@@ -67,11 +67,14 @@ def show(result: RenderableType) -> None:
     console.print(result, markup=not isinstance(result, str))
 
 
-def save(state: AppState) -> None:
+def save(state: AppState) -> bool:
+    """Save the data; on a failure print why and return False."""
     try:
         save_all(state.book, state.notes)
     except StorageError as error:
         console.print(Text(str(error), style="red"))
+        return False
+    return True
 
 
 def handle(line: str, state: AppState) -> bool:
@@ -118,7 +121,7 @@ def run_lines(lines: list[str], state: AppState) -> int:
 
     Only the results are printed; a change is saved at once. The AI agent is
     not asked here, since the caller may itself be an agent. Return 1 when a
-    line failed or was not a command, otherwise 0.
+    line failed, was not a command or its change could not be saved, otherwise 0.
     """
     status = 0
     for line in lines:
@@ -130,8 +133,8 @@ def run_lines(lines: list[str], state: AppState) -> int:
         show(result)
         if isinstance(result, Problem):
             status = 1
-        elif command.changes_data:
-            save(state)
+        elif command.changes_data and not save(state):
+            status = 1  # the change is not on the disk
     return status
 
 
