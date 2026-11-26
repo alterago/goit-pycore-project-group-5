@@ -2,7 +2,7 @@
 
 from personal_assistant.cli.base import AppState, Command, parse_id, require_args
 from personal_assistant.cli.output import notes_table
-from personal_assistant.notes import Note
+from personal_assistant.notes import Note, normalize_tag
 
 
 def add_note(args: list[str], state: AppState):
@@ -38,7 +38,8 @@ def search_notes(args: list[str], state: AppState):
 def tag_note(args: list[str], state: AppState):
     require_args(args, 2, "tag <id> <tag> [tag...]")
     note = state.notes.get_note(parse_id(args[0]))
-    for tag in args[1:]:
+    tags = [normalize_tag(tag) for tag in args[1:]]  # check all before adding any
+    for tag in tags:
         note.add_tag(tag)
     return "Tags added."
 

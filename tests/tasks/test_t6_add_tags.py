@@ -9,8 +9,6 @@ import pytest
 
 from personal_assistant.notes import Note
 
-pytestmark = pytest.mark.xfail(reason="T6 is not done yet", strict=True)
-
 
 def test_tags_are_lowercase_without_hash_and_unique():
     note = Note("text")
@@ -40,3 +38,9 @@ def test_tags_survive_restart(cli, reload):
     cli("add-note Learn decorators")
     cli("tag 1 python")
     assert reload().notes.get_note(1).tags == ["python"]
+
+
+def test_cmd_bad_tag_adds_none_of_the_tags(cli, state):
+    cli("add-note Learn decorators")
+    assert cli('tag 1 python "two words"') == "A tag is one word, for example: python"
+    assert state.notes.get_note(1).tags == []
