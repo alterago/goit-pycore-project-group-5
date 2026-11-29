@@ -15,10 +15,12 @@ def check_text(text: str) -> str:
 def normalize_tag(tag: str) -> str:
     """Return the tag in its stored form: lowercase, without a leading '#'.
 
-    Raise ValueError when the tag is empty or has a space.
+    Raise ValueError when the tag is empty or has more than one word.
     """
-    tag = (tag or "").strip().lstrip("#").lower()
-    if not tag or any(char.isspace() for char in tag):
+    tag = (tag or "").strip()
+    tag = tag.lstrip("#")
+    tag = tag.lower()
+    if not tag or len(tag.split()) > 1:
         raise ValueError("A tag is one word, for example: python")
     return tag
 
@@ -32,10 +34,11 @@ class Note:
         self.created = datetime.now()
 
     def add_tag(self, tag: str) -> None:
-        """Add a tag; a tag the note already has is not added twice."""
-        tag = normalize_tag(tag)
-        if tag not in self.tags:
-            self.tags.append(tag)
+        """Add a tag once: '#Python' and 'python' are the same tag."""
+        clean = normalize_tag(tag)
+        if clean in self.tags:
+            return
+        self.tags.append(clean)
 
     def __str__(self):
         tags = f" [{', '.join('#' + t for t in self.tags)}]" if self.tags else ""
