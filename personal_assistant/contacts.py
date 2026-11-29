@@ -86,10 +86,7 @@ class AddressBook(UserDict):
         return next((r for n, r in self.data.items() if n.lower() == lowered), None)
 
     def delete(self, name: str) -> None:
-        """Delete the contact; the letter case does not matter.
-
-        Raise KeyError when there is no such contact.
-        """
+        """Видалити контакт за іменем без урахування регістру або викликати KeyError."""
         record = self.find(name)
         if record is None:
             raise KeyError(f"contact {name}")
