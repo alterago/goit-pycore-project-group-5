@@ -83,3 +83,17 @@ def test_email_allowed_by_whatwg_is_accepted(good):
 def test_email_refused_by_whatwg_or_without_a_dot_is_rejected(bad):
     with pytest.raises(ValueError, match="^Invalid e-mail"):
         Email(bad)
+
+
+# On top of WHATWG: what mail servers refuse. The name is an RFC 5322 dot-atom (no dot at
+# its start or end, no two dots in a row); the top-level domain is 2+ letters.
+
+@pytest.mark.parametrize("bad", [".a@mail.com", "a.@mail.com", "a..b@mail.com",
+                                 "a@mail.c", "a@mail.123", "a@mail.c0m"])
+def test_email_a_mail_server_would_refuse_is_rejected(bad):
+    with pytest.raises(ValueError, match="^Invalid e-mail"):
+        Email(bad)
+
+
+def test_email_with_dots_inside_the_name_and_a_long_zone_is_accepted():
+    assert Email("o.k.x@mail.example.museum").value == "o.k.x@mail.example.museum"
