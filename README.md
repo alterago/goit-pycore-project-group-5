@@ -30,12 +30,31 @@ The tasks and their status: [TASKS.md](TASKS.md) and the
 
 Python 3.10 or newer.
 
+**As a package** — then the `assistant` command works from any folder:
+
 ```bash
-git clone <repository URL>
-cd <repository folder>
+pipx install git+https://github.com/alterago/goit-pycore-project-group-5.git
+```
+
+Without pipx, install it with pip into a virtual environment:
+
+```bash
+python3 -m venv ~/.venvs/assistant
+~/.venvs/assistant/bin/pip install git+https://github.com/alterago/goit-pycore-project-group-5.git
+~/.venvs/assistant/bin/assistant
+```
+
+The data is kept in `~/.personal_assistant/` whatever folder the assistant is
+started from.
+
+**For development** — from a clone:
+
+```bash
+git clone https://github.com/alterago/goit-pycore-project-group-5.git
+cd goit-pycore-project-group-5
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -e .
+pip install -e '.[dev]'
 ```
 
 ## Run
