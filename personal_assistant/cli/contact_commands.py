@@ -79,7 +79,7 @@ def _birthday_days(args: list[str]) -> int:
     if not args:
         return DEFAULT_BIRTHDAY_DAYS
     if not args[0].isdigit() or not 1 <= int(args[0]) <= MAX_BIRTHDAY_DAYS:
-        raise ValueError(f"Usage: birthdays [days] — days is a whole number from 1 to "
+        raise ValueError(f"Usage: birthdays [days] - days is a whole number from 1 to "
                          f"{MAX_BIRTHDAY_DAYS}, e.g. {DEFAULT_BIRTHDAY_DAYS}")
     return int(args[0])
 
@@ -106,6 +106,6 @@ COMMANDS = [
             changes_data=False),
     Command("delete", delete_contact, "delete <name>", "delete a contact"),
     Command("birthdays", birthdays, "birthdays [days]",
-            f"birthdays in the next 1–{MAX_BIRTHDAY_DAYS} days (default {DEFAULT_BIRTHDAY_DAYS})",
+            f"birthdays in the next 1-{MAX_BIRTHDAY_DAYS} days (default {DEFAULT_BIRTHDAY_DAYS})",
             changes_data=False),
 ]

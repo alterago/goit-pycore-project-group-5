@@ -43,7 +43,7 @@ python -m personal_assistant -c "<command line>"
 | `add-address <name> <address>` | set an address |
 | `search <text>` | find contacts by any field |
 | `delete <name>` | delete a contact |
-| `birthdays [days]` | birthdays in the next 1–14 days (default 7) |
+| `birthdays [days]` | birthdays in the next 1-14 days (default 7) |
 | `add-note <text>` | add a note |
 | `notes` | show all notes |
 | `edit-note <id> <text>` | change a note's text |

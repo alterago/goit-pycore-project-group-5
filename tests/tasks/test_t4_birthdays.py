@@ -69,6 +69,6 @@ def test_cmd_birthdays_up_to_two_weeks(cli, state):
 
 
 def test_cmd_birthdays_days_outside_1_to_14_are_refused(cli):
-    usage = "Usage: birthdays [days] — days is a whole number from 1 to 14, e.g. 7"
+    usage = "Usage: birthdays [days] - days is a whole number from 1 to 14, e.g. 7"
     for days in ("0", "15", "365", "99999999999", "abc", "-1"):
         assert cli(f"birthdays {days}") == usage

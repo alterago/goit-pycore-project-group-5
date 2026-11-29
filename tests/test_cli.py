@@ -1,7 +1,10 @@
 from personal_assistant.cli import app
-from personal_assistant.cli.base import Command
+from personal_assistant.cli.base import AppState, Command
 from personal_assistant.cli.registry import COMMANDS, parse_input
+from personal_assistant.contacts import AddressBook
+from personal_assistant.notes import NoteBook
 from personal_assistant.storage import load_all
+from tests.conftest import render
 
 
 def run(line, state):
@@ -55,7 +58,7 @@ def test_unknown_command_gives_a_hint():
 
 
 def test_birthdays_rejects_a_days_value_that_is_not_a_whole_number(cli):
-    usage = "Usage: birthdays [days] — days is a whole number from 1 to 14, e.g. 7"
+    usage = "Usage: birthdays [days] - days is a whole number from 1 to 14, e.g. 7"
     for bad in ["abc", "-3", "1.5"]:
         assert cli(f"birthdays {bad}") == usage
 
@@ -63,3 +66,12 @@ def test_birthdays_rejects_a_days_value_that_is_not_a_whole_number(cli):
 def test_an_ordinary_word_is_not_taken_for_a_mistyped_command():
     # "whose" is 0.6 similar to "close" — not a typo of it.
     assert "Did you mean" not in str(app.unknown_command("whose"))
+
+
+def test_command_help_shows_in_an_old_windows_console():
+    # The old Windows console (code page 850) cannot show "—" or "–": they come out as "?".
+    for command in COMMANDS.values():
+        command.usage.encode("cp850")
+        command.help.encode("cp850")
+    birthdays_usage = render(COMMANDS["birthdays"].run(["99"], AppState(AddressBook(), NoteBook())))
+    birthdays_usage.encode("cp850")

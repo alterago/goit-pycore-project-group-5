@@ -27,12 +27,14 @@ def plain_output(monkeypatch):
     """The same plain, wide output whatever the terminal of the person running the tests.
 
     FORCE_COLOR would add color codes and a narrow COLUMNS would wrap the lines
-    the tests compare; subprocesses get the same settings.
+    the tests compare; subprocesses get the same settings. Borders are drawn the
+    same on every OS.
     """
     monkeypatch.delenv("FORCE_COLOR", raising=False)
     monkeypatch.setenv("NO_COLOR", "1")
     monkeypatch.setenv("COLUMNS", str(TEST_WIDTH))
-    monkeypatch.setattr(app, "console", Console(color_system=None, width=TEST_WIDTH))
+    console = Console(color_system=None, width=TEST_WIDTH, legacy_windows=False)
+    monkeypatch.setattr(app, "console", console)
 
 
 @pytest.fixture
@@ -55,7 +57,10 @@ def state(book) -> AppState:
 
 def render(result) -> str:
     """The text a user would see for a command result (tables included)."""
-    console = Console(width=200, record=True, file=io.StringIO(), color_system=None)
+    # legacy_windows=False: the same table borders on every OS (on Windows rich would
+    # otherwise draw the header row with the same "│" as the data rows).
+    console = Console(width=200, record=True, file=io.StringIO(), color_system=None,
+                      legacy_windows=False)
     console.print(result, markup=not isinstance(result, str))
     return console.export_text().strip()
 
