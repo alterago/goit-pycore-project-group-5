@@ -40,7 +40,7 @@ and is marked so.
 народження»; «Валідація номера телефону та електронної пошти під час додавання
 або редагування контакту».
 
-- `Email(value)`: strip spaces; reject a value that is not like `name@domain.tld`
+- `Email(value)`: strip spaces; reject a value that is not a valid e-mail address by the HTML standard (WHATWG) with a dot in the domain, like `name@domain.tld`
   with `ValueError` whose message starts with `Invalid e-mail` (team's choice of
   the message and of the check: one `@`, a dot in the domain, no spaces).
 - `Address(value)`: strip spaces; an empty address is `ValueError`. The ТЗ asks

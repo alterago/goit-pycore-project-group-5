@@ -66,3 +66,20 @@ def test_email_and_address_survive_restart(cli, reload):
 
 def test_cmd_bad_email_message_shows_what_was_typed(cli):
     assert cli("add-email John john@") == "Invalid e-mail: 'john@'. Use the form name@domain.tld."
+
+
+# The check follows the HTML standard (WHATWG, input type=email) and also needs a dot
+# in the domain: https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address
+
+@pytest.mark.parametrize("good", ["o.k+tag@sub.example.com.ua", "a!#$%&'*+/=?^_`{|}~-@example.com",
+                                  "x@a-b.co", f"x@{'a' * 63}.com"])
+def test_email_allowed_by_whatwg_is_accepted(good):
+    assert Email(good).value == good
+
+
+@pytest.mark.parametrize("bad", ["a@-mail.com", "a@mail-.com", "a@mail..com", "a@.mail.com",
+                                 "іван@mail.com", "a@пошта.укр", "a(b)@mail.com",
+                                 f"x@{'a' * 64}.com", "a@localhost"])
+def test_email_refused_by_whatwg_or_without_a_dot_is_rejected(bad):
+    with pytest.raises(ValueError, match="^Invalid e-mail"):
+        Email(bad)

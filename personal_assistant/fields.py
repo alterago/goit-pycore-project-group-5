@@ -6,6 +6,13 @@ from datetime import date, datetime
 PHONE_LENGTH = 10
 DATE_FORMAT = "%d.%m.%Y"
 
+# A valid e-mail address by the HTML standard (WHATWG, input type=email):
+# https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address
+# The one change: the domain must have a dot (name@domain.tld), so "john@example" is refused.
+_EMAIL_LOCAL = r"[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+"
+_EMAIL_LABEL = r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?"
+EMAIL_PATTERN = re.compile(rf"{_EMAIL_LOCAL}@{_EMAIL_LABEL}(?:\.{_EMAIL_LABEL})+")
+
 
 class Field:
     """Base class: a value with equality and a text form."""
@@ -64,7 +71,7 @@ class Email(Field):
     def __init__(self, value: str):
         """Прибрати пробіли по краях і перевірити електронну адресу."""
         value = value.strip()
-        if re.fullmatch(r"[^@\s]+@[^@.\s]+(?:\.[^@.\s]+)+", value) is None:
+        if EMAIL_PATTERN.fullmatch(value) is None:
             raise ValueError(f"Invalid e-mail: '{value}'. Use the form name@domain.tld.")
         super().__init__(value)
 
