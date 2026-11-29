@@ -5,6 +5,7 @@ from personal_assistant.cli.output import contacts_table
 from personal_assistant.contacts import Record
 
 DEFAULT_BIRTHDAY_DAYS = 7
+MAX_BIRTHDAY_DAYS = 14  # two weeks: further ahead the list is no reminder
 
 
 def add_contact(args: list[str], state: AppState):
@@ -73,10 +74,18 @@ def delete_contact(args: list[str], state: AppState):
     return "Contact deleted."
 
 
+def _birthday_days(args: list[str]) -> int:
+    """The number of days asked for: 1 to MAX_BIRTHDAY_DAYS, the default when none."""
+    if not args:
+        return DEFAULT_BIRTHDAY_DAYS
+    if not args[0].isdigit() or not 1 <= int(args[0]) <= MAX_BIRTHDAY_DAYS:
+        raise ValueError(f"Usage: birthdays [days] — days is a whole number from 1 to "
+                         f"{MAX_BIRTHDAY_DAYS}, e.g. {DEFAULT_BIRTHDAY_DAYS}")
+    return int(args[0])
+
+
 def birthdays(args: list[str], state: AppState):
-    if args and not args[0].isdigit():
-        raise ValueError("Usage: birthdays [days] — days is a whole number, e.g. 14")
-    days = int(args[0]) if args else DEFAULT_BIRTHDAY_DAYS
+    days = _birthday_days(args)
     upcoming = state.book.upcoming_birthdays(days)
     if not upcoming:
         return f"No birthdays in the next {days} days."
@@ -97,5 +106,6 @@ COMMANDS = [
             changes_data=False),
     Command("delete", delete_contact, "delete <name>", "delete a contact"),
     Command("birthdays", birthdays, "birthdays [days]",
-            f"birthdays in the next days (default {DEFAULT_BIRTHDAY_DAYS})", changes_data=False),
+            f"birthdays in the next 1–{MAX_BIRTHDAY_DAYS} days (default {DEFAULT_BIRTHDAY_DAYS})",
+            changes_data=False),
 ]

@@ -79,7 +79,7 @@ Birthday saved.
 Address saved.
 > add-note Call the mentor about the review
 Note 1 added.
-> birthdays 30
+> birthdays 14
 15.03.2026 (Sunday): John
 ```
 
@@ -94,7 +94,7 @@ Note 1 added.
 | `add-address <name> <address>` | set an address |
 | `search <text>` | find contacts by any field |
 | `delete <name>` | delete a contact |
-| `birthdays [days]` | birthdays in the next days (7 by default) |
+| `birthdays [days]` | birthdays in the next 1–14 days (7 by default) |
 | `add-note <text>` / `notes` | add a note / show all notes |
 | `edit-note <id> <text>` / `delete-note <id>` | change / delete a note |
 | `search-notes <text>` | find notes by text |

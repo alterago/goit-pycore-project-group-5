@@ -55,7 +55,7 @@ def test_unknown_command_gives_a_hint():
 
 
 def test_birthdays_rejects_a_days_value_that_is_not_a_whole_number(cli):
-    usage = "Usage: birthdays [days] — days is a whole number, e.g. 14"
+    usage = "Usage: birthdays [days] — days is a whole number from 1 to 14, e.g. 7"
     for bad in ["abc", "-3", "1.5"]:
         assert cli(f"birthdays {bad}") == usage
 

@@ -1,5 +1,5 @@
 ---
-description: Show whose birthday is coming in the next days (7 by default)
+description: Show whose birthday is coming in the next 1–14 days (7 by default)
 argument-hint: "[days]"
 allowed-tools: Bash(python -m personal_assistant:*), Bash(.venv/bin/python -m personal_assistant:*)
 ---

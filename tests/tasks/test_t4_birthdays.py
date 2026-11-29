@@ -61,3 +61,14 @@ def test_cmd_birthdays_default_is_seven_days(cli, state):
 def test_cmd_birthdays_none_in_range(cli, state):
     state.book["John"].set_birthday(in_days(20))
     assert cli("birthdays 2") == "No birthdays in the next 2 days."
+
+
+def test_cmd_birthdays_up_to_two_weeks(cli, state):
+    state.book["Jane"].set_birthday(in_days(14))
+    assert "Jane" in cli("birthdays 14")
+
+
+def test_cmd_birthdays_days_outside_1_to_14_are_refused(cli):
+    usage = "Usage: birthdays [days] — days is a whole number from 1 to 14, e.g. 7"
+    for days in ("0", "15", "365", "99999999999", "abc", "-1"):
+        assert cli(f"birthdays {days}") == usage
