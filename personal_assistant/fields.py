@@ -5,8 +5,6 @@ from datetime import date, datetime
 
 PHONE_LENGTH = 10
 DATE_FORMAT = "%d.%m.%Y"
-# One "@", something before it, a domain with a dot after it, no spaces anywhere.
-EMAIL_PATTERN = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 
 
 class Field:
