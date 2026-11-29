@@ -59,28 +59,27 @@ class NoteBook(UserDict):
         return self.data[note_id]
 
     def edit(self, note_id: int, text: str) -> Note:
-        """Replace the note's text and return the note.
-
-        The new text is checked first, so on an error the old text stays.
-        Raise KeyError when there is no such id.
-        """
+        """Check the new text first, then put it into the note and return the note."""
+        new_text = check_text(text)
         note = self.get_note(note_id)
-        note.text = check_text(text)
+        note.text = new_text
         return note
 
     def delete(self, note_id: int) -> None:
         """Delete the note; raise KeyError when there is no such id."""
-        self.get_note(note_id)
+        if note_id not in self.data:
+            raise KeyError(f"note {note_id}")
         del self.data[note_id]
 
     def search(self, query: str) -> list[tuple[int, Note]]:
-        """Return (id, note) for notes whose text contains ``query``, in id order.
-
-        The letter case does not matter.
-        """
-        needle = query.lower()
-        return [(note_id, note) for note_id, note in sorted(self.data.items())
-                if needle in note.text.lower()]
+        """Return (id, note) for notes whose text contains ``query``, ignoring case."""
+        query = query.lower()
+        found = []
+        for note_id in sorted(self.data):
+            note = self.data[note_id]
+            if query in note.text.lower():
+                found.append((note_id, note))
+        return found
 
     def find_by_tag(self, tag: str) -> list[tuple[int, Note]]:
         """Return (id, note) for notes with the tag, in id order.
