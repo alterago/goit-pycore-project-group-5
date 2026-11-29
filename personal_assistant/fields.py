@@ -61,20 +61,22 @@ class Birthday(Field):
 
 
 class Email(Field):
-    """E-mail address such as 'name@example.com'."""
+    """Електронна адреса, наприклад ganna@example.com."""
 
     def __init__(self, value: str):
-        value = (value or "").strip()
-        if not EMAIL_PATTERN.fullmatch(value):
-            raise ValueError(f"Invalid e-mail: '{value}'. Use the form name@example.com.")
+        """Прибрати пробіли по краях і перевірити електронну адресу."""
+        value = value.strip()
+        if re.fullmatch(r"[^@\s]+@[^@.\s]+(?:\.[^@.\s]+)+", value) is None:
+            raise ValueError("Invalid e-mail: use name@domain.tld.")
         super().__init__(value)
 
 
 class Address(Field):
-    """Postal address: free text, not empty."""
+    """Поштова адреса як непорожній текст."""
 
     def __init__(self, value: str):
-        value = (value or "").strip()
+        """Прибрати пробіли по краях і відхилити порожню адресу."""
+        value = value.strip()
         if not value:
-            raise ValueError("Address cannot be empty.")
+            raise ValueError("Address is required.")
         super().__init__(value)
