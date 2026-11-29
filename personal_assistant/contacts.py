@@ -47,12 +47,6 @@ class Record:
     def set_address(self, address: str) -> None:
         self.address = Address(address)
 
-    def texts(self) -> list[str]:
-        """Return the text of every field the contact has, for searching."""
-        optional = (self.email, self.address)
-        return [str(self.name), *(str(p) for p in self.phones),
-                *(str(field) for field in optional if field is not None)]
-
     def _existing_phone(self, phone: str) -> Phone:
         found = self.find_phone(phone)
         if found is None:
@@ -86,23 +80,21 @@ class AddressBook(UserDict):
         return next((r for n, r in self.data.items() if n.lower() == lowered), None)
 
     def delete(self, name: str) -> None:
-        """Delete the contact; the letter case does not matter.
-
-        Raise KeyError when there is no such contact.
-        """
+        """Видалити контакт за іменем без урахування регістру або викликати KeyError."""
         record = self.find(name)
         if record is None:
             raise KeyError(f"contact {name}")
         del self.data[record.name.value]
 
     def search(self, query: str) -> list[Record]:
-        """Return contacts whose name, phone, e-mail or address contains ``query``.
-
-        The letter case does not matter; the contacts keep the order they were added in.
-        """
-        needle = query.lower()
-        return [record for record in self.data.values()
-                if any(needle in text.lower() for text in record.texts())]
+        """Знайти контакти за іменем, телефоном, email чи адресою без урахування регістру."""
+        query = query.casefold()
+        matches = []
+        for record in self.values():
+            fields = (record.name, *record.phones, record.email, record.address)
+            if any(field is not None and query in field.value.casefold() for field in fields):
+                matches.append(record)
+        return matches
 
     def upcoming_birthdays(self, days: int, today: date | None = None) -> list[tuple[date, Record]]:
         """Return (birthday date, record) for birthdays from today to today + ``days``.
