@@ -3,6 +3,18 @@
 A console assistant that keeps an address book and notes. Team project of
 group 5, Python Programming (GoIT Neoversity).
 
+## Team
+
+| Who | Role and work |
+|---|---|
+| Pavlo Galushko ([@alterago](https://github.com/alterago)) | TeamLead: the skeleton, tasks T1–T9, reviews |
+| Ganna Chudutova ([@Dnipropress](https://github.com/Dnipropress)) | T1–T3: e-mail and address, contact search, deleting a contact — her versions are in a pull request; her own repository: [Dnipropress/GoIT-Py_fin_project](https://github.com/Dnipropress/GoIT-Py_fin_project) |
+| Юлія Бондаренко, alexusswork | team members |
+| Alexander Abramovich | mentor |
+
+The tasks and their status: [TASKS.md](TASKS.md) and the
+[issues](https://github.com/alterago/goit-pycore-project-group-5/issues).
+
 ## What it does
 
 - Contacts: name, phones, birthday, e-mail, address; add, change, search, delete.
