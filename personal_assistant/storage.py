@@ -1,12 +1,16 @@
 """Saving the address book and the notebook in the user's folder and loading them back.
 
 The files live in ~/.personal_assistant/ (or in $PERSONAL_ASSISTANT_HOME).
+Before a file is replaced, its previous version is copied to backups/; the
+last KEEP_BACKUPS copies of each file are kept.
 Only load files this program saved itself: unpickling untrusted data can run
 arbitrary code.
 """
 
 import os
 import pickle
+import shutil
+from datetime import datetime
 from pathlib import Path
 
 from personal_assistant.contacts import AddressBook
@@ -15,6 +19,8 @@ from personal_assistant.notes import NoteBook
 HOME_VARIABLE = "PERSONAL_ASSISTANT_HOME"
 CONTACTS_FILE = "contacts.pkl"
 NOTES_FILE = "notes.pkl"
+BACKUP_DIR = "backups"
+KEEP_BACKUPS = 5
 
 
 class StorageError(Exception):
@@ -34,10 +40,24 @@ def save(obj, filename: str) -> None:
         folder.mkdir(parents=True, exist_ok=True)
         with open(temp, "wb") as file:
             pickle.dump(obj, file)
+        _back_up(path)
         os.replace(temp, path)
     except OSError as error:
         temp.unlink(missing_ok=True)
         raise StorageError(f"Cannot save {path}: {error.strerror}.") from error
+
+
+def _back_up(path: Path) -> None:
+    """Copy the file about to be replaced to backups/<name>-<time>.pkl; keep the last ones."""
+    if not path.exists():
+        return
+    folder = path.parent / BACKUP_DIR
+    folder.mkdir(exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    shutil.copy2(path, folder / f"{path.stem}-{stamp}{path.suffix}")
+    copies = sorted(folder.glob(f"{path.stem}-*{path.suffix}"))
+    for old in copies[:-KEEP_BACKUPS]:
+        old.unlink()
 
 
 def load(filename: str, kind: type):

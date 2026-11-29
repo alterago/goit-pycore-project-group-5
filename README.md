@@ -25,6 +25,8 @@ The tasks and their status: [TASKS.md](TASKS.md) and the
 - Optional: work with an AI agent (Claude Code / Codex) both ways — see below.
 - Optional: suggestions for free text from an AI agent installed on the computer (see below).
 - The data is kept in `~/.personal_assistant/` and survives a restart.
+- Before each save the previous files are copied to `~/.personal_assistant/backups/`;
+  the last 5 copies of each file are kept.
 
 ## Install
 
