@@ -96,13 +96,14 @@ class AddressBook(UserDict):
         del self.data[record.name.value]
 
     def search(self, query: str) -> list[Record]:
-        """Return contacts whose name, phone, e-mail or address contains ``query``.
-
-        The letter case does not matter; the contacts keep the order they were added in.
-        """
-        needle = query.lower()
-        return [record for record in self.data.values()
-                if any(needle in text.lower() for text in record.texts())]
+        """Знайти контакти за іменем, телефоном, email чи адресою без урахування регістру."""
+        query = query.casefold()
+        matches = []
+        for record in self.values():
+            fields = (record.name, *record.phones, record.email, record.address)
+            if any(field is not None and query in field.value.casefold() for field in fields):
+                matches.append(record)
+        return matches
 
     def upcoming_birthdays(self, days: int, today: date | None = None) -> list[tuple[date, Record]]:
         """Return (birthday date, record) for birthdays from today to today + ``days``.
