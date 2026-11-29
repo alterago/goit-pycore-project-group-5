@@ -3,12 +3,15 @@ import io
 import pytest
 from rich.console import Console
 
+from personal_assistant.cli import app
 from personal_assistant.cli.ai_suggest import AI_VARIABLE
 from personal_assistant.cli.base import AppState
 from personal_assistant.cli.registry import COMMANDS, parse_input
 from personal_assistant.contacts import AddressBook, Record
 from personal_assistant.notes import NoteBook
 from personal_assistant.storage import HOME_VARIABLE, load_all, save_all
+
+TEST_WIDTH = 200
 
 
 @pytest.fixture(autouse=True)
@@ -17,6 +20,19 @@ def data_home(tmp_path, monkeypatch):
     monkeypatch.setenv(HOME_VARIABLE, str(tmp_path))
     monkeypatch.delenv(AI_VARIABLE, raising=False)  # AI suggestions stay off in tests
     return tmp_path
+
+
+@pytest.fixture(autouse=True)
+def plain_output(monkeypatch):
+    """The same plain, wide output whatever the terminal of the person running the tests.
+
+    FORCE_COLOR would add color codes and a narrow COLUMNS would wrap the lines
+    the tests compare; subprocesses get the same settings.
+    """
+    monkeypatch.delenv("FORCE_COLOR", raising=False)
+    monkeypatch.setenv("NO_COLOR", "1")
+    monkeypatch.setenv("COLUMNS", str(TEST_WIDTH))
+    monkeypatch.setattr(app, "console", Console(color_system=None, width=TEST_WIDTH))
 
 
 @pytest.fixture
