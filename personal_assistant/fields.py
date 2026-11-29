@@ -65,7 +65,7 @@ class Email(Field):
         """Прибрати пробіли по краях і перевірити електронну адресу."""
         value = value.strip()
         if re.fullmatch(r"[^@\s]+@[^@.\s]+(?:\.[^@.\s]+)+", value) is None:
-            raise ValueError("Invalid e-mail: use name@domain.tld.")
+            raise ValueError(f"Invalid e-mail: '{value}'. Use the form name@domain.tld.")
         super().__init__(value)
 
 

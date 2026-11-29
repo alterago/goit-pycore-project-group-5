@@ -62,3 +62,7 @@ def test_email_and_address_survive_restart(cli, reload):
     cli("add-address John Kyiv")
     john = reload().book["John"]
     assert (john.email.value, john.address.value) == ("john@example.com", "Kyiv")
+
+
+def test_cmd_bad_email_message_shows_what_was_typed(cli):
+    assert cli("add-email John john@") == "Invalid e-mail: 'john@'. Use the form name@domain.tld."
